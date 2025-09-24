@@ -1,0 +1,365 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Workflow Export",
+  "type": "object",
+  "required": [
+    "id",
+    "projectId",
+    "name",
+    "accessLevel",
+    "version",
+    "lanesVersion",
+    "status",
+    "updatedAt",
+    "lanes",
+    "eventDefinition",
+    "roleDefinition",
+    "eventsJson"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "projectId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string"
+    },
+    "accessLevel": {
+      "type": "string",
+      "enum": ["PRIVATE", "PUBLIC"]
+    },
+    "version": {
+      "type": "integer"
+    },
+    "lanesVersion": {
+      "type": "integer"
+    },
+    "sameAsVersion": {
+      "type": ["null", "integer"]
+    },
+    "status": {
+      "type": "integer"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "starred": {
+      "type": ["null", "boolean"]
+    },
+    "aiDescription": {
+      "type": ["null", "string"]
+    },
+    "aiVersion": {
+      "type": ["null", "integer"]
+    },
+    "updateNote": {
+      "type": ["null", "object"],
+      "properties": {
+        "userRealName": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": ["userRealName", "action", "target"]
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "name"]
+      }
+    },
+    "eventDefinition": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        }
+      },
+      "required": ["title", "description", "color"]
+    },
+    "roleDefinition": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        }
+      },
+      "required": ["title", "description", "color"]
+    },
+    "eventsJson": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "laneId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "groupId": {
+            "type": ["null", "string"]
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "conditionLabel": {
+            "type": ["null", "string"]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "conditionLabels": {
+            "type": ["null", "array"]
+          },
+          "parents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "subprocess": {
+            "type": ["null", "string"]
+          },
+          "dataModels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "cardId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "dataFields": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/dataField"
+                  }
+                }
+              },
+              "required": ["name", "type", "cardId", "dataFields"]
+            }
+          },
+          "color": {
+            "type": ["null", "object"]
+          },
+          "requirementsJson": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/requirement"
+            }
+          }
+        },
+        "required": ["id", "laneId", "description", "type", "version", "parents", "offset", "dataModels", "requirementsJson"]
+      }
+    }
+  },
+  "definitions": {
+    "color": {
+      "type": "object",
+      "properties": {
+        "red": {
+          "type": "integer"
+        },
+        "green": {
+          "type": "integer"
+        },
+        "blue": {
+          "type": "integer"
+        },
+        "rgb": {
+          "type": "string"
+        }
+      },
+      "required": ["red", "green", "blue", "rgb"]
+    },
+    "dataField": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "cardinality": {
+          "type": ["null", "string"]
+        },
+        "exampleData": {
+          "type": ["null", "string"]
+        },
+        "relatedEntityId": {
+          "type": ["null", "string"]
+        },
+        "type": {
+          "type": ["null", "string"]
+        },
+        "tags": {
+          "type": ["null", "array"],
+          "items": {
+            "type": "string"
+          }
+        },
+        "hideInForm": {
+          "type": ["null", "boolean"]
+        },
+        "dataFields": {
+          "type": ["null", "array"],
+          "items": {
+            "$ref": "#/definitions/dataField"
+          }
+        }
+      },
+      "required": ["name"]
+    },
+    "requirement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": {
+          "type": "string"
+        },
+        "creatorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated": {
+          "type": ["null", "string"],
+          "format": "date-time"
+        },
+        "releaseNo": {
+          "type": ["null", "string"]
+        },
+        "sortkey": {
+          "type": "string"
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "creator": {
+          "type": "object",
+          "properties": {
+            "firstname": {
+              "type": "string"
+            },
+            "lastname": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": ["firstname", "lastname", "id"]
+        },
+        "attachments": {
+          "type": "array"
+        },
+        "cardTypeId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "cardType": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "title": {
+              "type": "string"
+            },
+            "triggerType": {
+              "type": ["null", "boolean"]
+            },
+            "queryType": {
+              "type": ["null", "boolean"]
+            },
+            "aggregateType": {
+              "type": ["null", "boolean"]
+            },
+            "gwtType": {
+              "type": ["null", "boolean"]
+            },
+            "color": {
+              "$ref": "#/definitions/color"
+            }
+          },
+          "required": ["id", "title", "color"]
+        },
+        "comments": {
+          "type": "array"
+        },
+        "reactions": {
+          "type": "array"
+        },
+        "assignee": {
+          "type": ["null", "object"]
+        },
+        "boundedContext": {
+          "type": ["null", "string"]
+        },
+        "entityId": {
+          "type": ["null", "string"]
+        },
+        "cardinality": {
+          "type": ["null", "string"]
+        }
+      },
+      "required": ["id", "description", "creatorId", "created", "sortkey", "done", "version", "creator", "attachments", "cardTypeId", "cardType", "comments", "reactions"]
+    }
+  }
+}
